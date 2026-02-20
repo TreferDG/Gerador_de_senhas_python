@@ -1,4 +1,4 @@
-import random
+import secrets
 import string
 
 print("=== GERADOR DE SENHAS SEGURAS ===")
@@ -15,15 +15,15 @@ senha = []
 # Adiciona pelo menos 1 de cada tipo escolhido
 if usar_letras == "s":
     caracteres += string.ascii_letters
-    senha.append(random.choice(string.ascii_letters))
+    senha.append(secrets.choice(string.ascii_letters))
 
 if usar_numeros == "s":
     caracteres += string.digits
-    senha.append(random.choice(string.digits))
+    senha.append(secrets.choice(string.digits))
 
 if usar_simbolos == "s":
     caracteres += string.punctuation
-    senha.append(random.choice(string.punctuation))
+    senha.append(secrets.choice(string.punctuation))
 
 # Se o usuário não escolheu nada
 if caracteres == "":
@@ -37,10 +37,10 @@ if tamanho < len(senha):
 
 # Completa o restante da senha
 while len(senha) < tamanho:
-    senha.append(random.choice(caracteres))
+    senha.append(secrets.choice(caracteres))
 
 # Embaralha a senha para não ficar previsível
-random.shuffle(senha)
+secrets.SystemRandom().shuffle(senha)
 
 # Junta tudo em string
 senha_final = "".join(senha)
